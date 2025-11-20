@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>كويز 50 سؤال</title>
+
+    <style>
+        body {
+            font-family: "Cairo", sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .quiz-card {
+            width: 350px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        #options button {
+            width: 100%;
+            margin: 8px 0;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            background: #fafafa;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #options button:hover {
+            background: #e6e6e6;
+        }
+
+        #result {
+            font-size: 20px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        #nextBtn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #0066ff;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-card">
+    <h2 id="question">السؤال يظهر هنا</h2>
+    <div id="options"></div>
+    <p id="result"></p>
+
+    <button id="nextBtn" onclick="nextQuestion()">السؤال التالي</button>
+</div>
+
+<script>
+    const questions = [
+        // 1–50 أسئلة متنوعة
+        {question: "ما هو أكبر كوكب في المجموعة الشمسية؟", options: ["الأرض","زحل","المشتري","أورانوس"], answer: "المشتري"},
+        {question: "كم عدد أركان الإسلام؟", options: ["5","4","6","3"], answer: "5"},
+        {question: "ما عاصمة الكويت؟", options: ["الجهراء","الكويت","الأحمدي","الفروانية"], answer: "الكويت"},
+        {question: "من هو مخترع المصباح الكهربائي؟", options: ["أديسون","نيوتن","أينشتاين","غاليلو"], answer: "أديسون"},
+        {question: "ما هو أصغر قارة في العالم؟", options: ["أوروبا","أستراليا","أفريقيا","أمريكا الجنوبية"], answer: "أستراليا"},
+        {question: "كم عدد السور في القرآن الكريم؟", options: ["114","113","112","115"], answer: "114"},
+        {question: "أين يقع المسجد الحرام؟", options: ["المدينة","مكة","القدس","عمان"], answer: "مكة"},
+        {question: "من هو أول الخلفاء الراشدين؟", options: ["عمر","عثمان","علي","أبو بكر"], answer: "أبو بكر"},
+        {question: "ما هو أكبر المحيطات؟", options: ["الأطلسي","الهندي","الهادئ","المتجمد"], answer: "الهادئ"},
+        {question: "كم عدد كواكب المجموعة الشمسية؟", options: ["7","8","9","6"], answer: "8"},
+        {question: "من هو النبي الذي ابتلعه الحوت؟", options: ["يونس","إبراهيم","موسى","صالح"], answer: "يونس"},
+        {question: "ما عاصمة مصر؟", options: ["القاهرة","أسوان","الإسكندرية","طنطا"], answer: "القاهرة"},
+        {question: "أين توجد أعلى قمة جبلية؟", options: ["الهند","الصين","نيبال","النيبال/التبت"], answer: "النيبال/التبت"},
+        {question: "ما هو لون البحر؟", options: ["أزرق","أخضر","أبيض","أسود"], answer: "أزرق"},
+        {question: "كم عدد قارات العالم؟", options: ["5","6","7","8"], answer: "7"},
+        {question: "من هو مخترع الهاتف؟", options: ["جراهام بيل","أديسون","ماركوني","تسلا"], answer: "جراهام بيل"},
+        {question: "ما هي أكبر دولة عربية مساحة؟", options: ["السعودية","السودان","الجزائر","مصر"], answer: "الجزائر"},
+        {question: "ما هي عاصمة السعودية؟", options: ["مكة","الرياض","المدينة","جدة"], answer: "الرياض"},
+        {question: "ما هو الحيوان الذي يُلقب بسفينة الصحراء؟", options: ["الغزال","الجمل","الحصان","الماعز"], answer: "الجمل"},
+        {question: "من هو آخر الأنبياء؟", options: ["عيسى","يوسف","محمد","إبراهيم"], answer: "محمد"},
+        {question: "كم عدد أجزاء القرآن؟", options: ["30","20","60","40"], answer: "30"},
+        {question: "ما هو أسرع حيوان على اليابسة؟", options: ["الحصان","الفهد","الأسد","الغزال"], answer: "الفهد"},
+        {question: "من هو مكتشف الجاذبية؟", options: ["نيوتن","أديسون","أرشميدس","تسلا"], answer: "نيوتن"},
+        {question: "ما اسم أطول نهر في العالم؟", options: ["الأمازون","النيل","الفرات","الكونغو"], answer: "النيل"},
+        {question: "كم عدد أيام السنة؟", options: ["365","360","355","370"], answer: "365"},
+        {question: "أين تقع مدينة البصره؟", options: ["السعودية","العراق","الأردن","سوريا"], answer: "العراق"},
+        {question: "ما هي عاصمة العراق؟", options: ["البصرة","أربيل","بغداد","الموصل"], answer: "بغداد"},
+    {question: "ما هي عاصمة البحرين؟", options: ["المنامة","المحرق","الرفاع","عراد"], answer: "المنامة"},
+    {question: "كم عدد أشهر السنة؟", options: ["10","11","12","13"], answer: "12"},
+    {question: "ما هو الحيوان الذي يبيض؟", options: ["القط","البطة","الحصان","الكلب"], answer: "البطة"},
+    {question: "ما هي أكبر دولة في العالم مساحة؟", options: ["الصين","الولايات المتحدة","روسيا","كندا"], answer: "روسيا"},
+    {question: "من هو النبي الذي بنى السفينة؟", options: ["نوح","صالح","هود","شعيب"], answer: "نوح"},
+    {question: "كم عدد ساعات اليوم؟", options: ["20","22","24","26"], answer: "24"},
+    {question: "أين ولد الرسول محمد ﷺ؟", options: ["المدينة","مكة","الطائف","اليمن"], answer: "مكة"},
+    {question: "ما هو أقوى أنواع الحجارة؟", options: ["الرخام","الجرانيت","الماس","الكوارتز"], answer: "الماس"},
+    {question: "ما الحيوان الذي يعيش في القطب الجنوبي؟", options: ["الدب القطبي","الأسد","البطريق","الغزال"], answer: "البطريق"},
+    {question: "من هو أول من مشى على القمر؟", options: ["نيل أرمسترونغ","إدوين ألدرين","يوري جاجارين","تسلا"], answer: "نيل أرمسترونغ"},
+    {question: "ما هو الحيوان الذي ينام واقفًا؟", options: ["الحمار","الحصان","الأسد","الكلب"], answer: "الحصان"},
+    {question: "ما هو الكوكب الأحمر؟", options: ["عطارد","الزهرة","المريخ","المشتري"], answer: "المريخ"},
+    {question: "ما هي عاصمة فلسطين؟", options: ["غزة","رام الله","القدس","نابلس"], answer: "القدس"},
+    {question: "ما هو الغاز الضروري للتنفس؟", options: ["النيتروجين","ثاني أكسيد الكربون","الهيدروجين","الأكسجين"], answer: "الأكسجين"},
+    {question: "أين تقع العين؟", options: ["الإمارات","السعودية","الكويت","عمان"], answer: "الإمارات"},
+    {question: "ما هو أسرع طائر؟", options: ["الصقر","النعامة","البومة","الحمامة"], answer: "الصقر"},
+    {question: "من هو ملك الغابة؟", options: ["النمر","الفهد","الأسد","الذئب"], answer: "الأسد"},
+    {question: "ما هي عاصمة المغرب؟", options: ["الرباط","فاس","طنجة","مراكش"], answer: "الرباط"},
+    {question: "كم عدد ركعات صلاة الفجر؟", options: ["2","3","4","1"], answer: "2"},
+    {question: "ما هو الحيوان الذي ليس له صوت؟", options: ["الثعبان","السلحفاة","التمساح","الحوت"], answer: "الثعبان"},
+    {question: "أين يعيش الباندا؟", options: ["الصين","الهند","روسيا","اليابان"], answer: "الصين"},
+    {question: "كم عدد أسنان الإنسان البالغ؟", options: ["28","30","32","34"], answer: "32"}
+    ];
+
+    let currentIndex = 0;
+
+    function loadQuestion() {
+        let q = questions[currentIndex];
+        document.getElementById("question").textContent = q.question;
+
+        let optionsDiv = document.getElementById("options");
+        optionsDiv.innerHTML = "";
+
+        q.options.forEach(option => {
+            let btn = document.createElement("button");
+            btn.textContent = option;
+            btn.onclick = () => checkAnswer(option);
+            optionsDiv.appendChild(btn);
+        });
+
+        document.getElementById("result").textContent = "";
+    }
+
+    function checkAnswer(selected) {
+        let correct = questions[currentIndex].answer;
+        let result = document.getElementById("result");
+
+        if (selected === correct) {
+            result.textContent = "✓ إجابة صحيحة";
+            result.style.color = "green";
+        } else {
+            result.textContent = "✗ إجابة خاطئة";
+            result.style.color = "red";
+        }
+    }
+
+    function nextQuestion() {
+        currentIndex++;
+        if (currentIndex >= questions.length) {
+            currentIndex = 0;
+        }
+        loadQuestion();
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
